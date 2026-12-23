@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crabville Generator: Settings</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/settings.css">
+<script src="/static/common.js"></script>
+</head>
+<body>
+<header>
+  <h1>Crabville Generator</h1><span class="sub">Settings</span>
+  <span class="grow"></span>
+  <a href="/" class="navlink">← back to the planner</a>
+</header>
+<div id="sPage">
+  <nav>
+    <a href="#printers">Printers</a><a href="#profiles">Print profiles</a><a href="#pieces">Pieces</a>
+    <a href="#tank">Tank</a><a href="#slicer">Slicer</a><a href="#about">About</a>
+  </nav>
+  <div id="sBody">
+    <section id="printers"><h2>Printers</h2>
+      <p class="hint">Plates you build can be sent to any printer listed here (a drop-down on each plate). A file is only uploaded: nothing starts printing. Each printer uses a print profile; a build is sliced for one profile, so only printers on that profile are offered.</p>
+      <div id="printerList"></div>
+      <button id="addPrinter">Add a printer</button>
+      <div id="printerForm" class="card hidden"></div>
+    </section>
+    <section id="profiles"><h2>Print profiles</h2>
+      <p class="hint">A profile is a PrusaSlicer config: printer, filament and print settings in one file. The bundled one is a Prusa MK4S with a 0.4 mm high-flow nozzle and Prusament PETG. For another printer or filament, set it up in PrusaSlicer, then <i>File &gt; Export &gt; Export Config</i> and add the .ini here. The bed size and whether it writes binary G-code are read from the file.</p>
+      <div id="profileList"></div>
+      <div class="card"><b>Add a profile</b>
+        <div class="row"><label>name <input id="pName" size="34"></label> <input type="file" id="pFile" accept=".ini"></div>
+        <label><input type="checkbox" id="pLean" checked> lean settings (2 perimeters, 5% lightning infill, partial shells: for decorative parts)</label>
+        <div class="row"><button id="pAdd">Add profile</button> <span id="pMsg" class="hint"></span></div></div>
+    </section>
+    <section id="pieces"><h2>Pieces</h2>
+      <p class="hint">Your own pieces can be deleted. Built-in pieces can be hidden (they stay available to layouts that already use them) and shown again. Finish caps are always on. To add pieces, use <i>Import a model</i> on the planner, or <i>Save as new piece</i> on a variation.</p>
+      <div id="pieceList"></div>
+    </section>
+    <section id="tank"><h2>Tank</h2>
+      <p class="hint">Default tank for new layouts, in millimetres. The inside size is what the pieces must fit; set it to your measured inside.</p>
+      <div class="row"><label>name <input id="tName" size="16"></label></div>
+      <div class="row"><label>outside <input id="tW" type="number"> x <input id="tD" type="number"> mm</label>
+        <label>inside <input id="tIW" type="number"> x <input id="tID" type="number"> mm</label></div>
+      <div class="row"><label>default preview colour <input id="tCol" type="color"></label></div>
+      <button id="tSave">Save</button> <span id="tMsg" class="hint"></span>
+    </section>
+    <section id="slicer"><h2>Slicer</h2>
+      <p class="hint">PrusaSlicer slices the plates. It is found automatically in the usual places; if yours is elsewhere, give the command (for a flatpak: <code>flatpak run --command=prusa-slicer com.prusa3d.PrusaSlicer</code>). Without a slicer the plates are still packed and written as 3MF files.</p>
+      <div id="slicerState"></div>
+      <div class="row"><label>command <input id="slCmd" size="60" placeholder="(automatic)"></label> <button id="slSave">Save</button> <span id="slMsg" class="hint"></span></div>
+    </section>
+    <section id="about"><h2>About</h2><div id="aboutBox"></div></section>
+  </div>
+</div>
+<script src="/static/settings.js"></script>
+</body>
+</html>

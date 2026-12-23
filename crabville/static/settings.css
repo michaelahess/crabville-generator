@@ -1,0 +1,14 @@
+#sPage { display: grid; grid-template-columns: 170px 1fr; height: calc(100vh - 50px); }
+#sPage nav { background: #232120; border-right: 1px solid #3c362f; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+#sPage nav a { color: #e6c79e; text-decoration: none; }
+#sBody { overflow-y: auto; padding: 14px 22px 60px; max-width: 980px; }
+#sBody section { margin-bottom: 30px; }
+#sBody code { background: #2c2925; padding: 1px 4px; border-radius: 3px; }
+.listRow { display: flex; align-items: center; gap: 10px; background: #2c2925; border: 1px solid #423a32; border-radius: 6px; padding: 6px 10px; margin: 6px 0; flex-wrap: wrap; }
+.listRow .name { font-weight: 600; color: #f3d2a8; min-width: 140px; }
+.listRow .grow { flex: 1; }
+.listRow img { width: 72px; height: 48px; object-fit: contain; }
+.form label { display: flex; gap: 8px; margin: 6px 0; align-items: center; }
+.form label span { width: 120px; color: #a99f93; }
+.form input[type=text], .form input[type=password], .form select { flex: 1; max-width: 360px; }
+.ok { color: #8fd18f; } .bad { color: #ff9b8a; } .warnc { color: #ffd98a; }

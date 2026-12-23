@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crabville Generator</title>
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/common.js"></script>
+<script type="importmap">{"imports": {"three": "/static/vendor/three.module.js", "three/addons/": "/static/vendor/addons/"}}</script>
+</head>
+<body>
+<header>
+  <h1>Crabville Generator</h1>
+  <span class="sub">place the rock pieces, stack them on their pads, make your own, build print files, send them to your printers</span>
+  <span class="grow"></span>
+  <label>Layout <input id="layoutName" placeholder="name" size="14"></label>
+  <button id="saveLayout">Save</button>
+  <select id="savedLayouts"><option value="">Saved layouts…</option></select>
+  <button id="loadLayout">Load</button>
+  <button id="deleteLayout" title="Delete the selected saved layout">Delete</button>
+  <button id="newLayout" title="Clear the tank">New</button>
+  <a href="/settings" class="navlink">Settings</a>
+</header>
+<main>
+  <section id="catalogPane">
+    <h2>Pieces</h2>
+    <div class="row"><button id="importBtn" title="Bring back a model you changed in a slicer or CAD, or one you made yourself">Import a model…</button>
+      <a href="/settings#pieces" class="hint">manage pieces</a></div>
+    <p class="hint">Base pieces go on the tank floor. Stacked pieces go on a pad: click a dashed pad outline in the plan.</p>
+    <div id="catalog"></div>
+  </section>
+  <section id="centerPane">
+    <div class="planbar">
+      <b>Tank plan</b> (from above, front at the bottom)
+      <span class="grow"></span>
+      <label>inside <input id="tankW" type="number" min="200" max="2000" step="1" size="4"> x
+        <input id="tankD" type="number" min="100" max="1000" step="1" size="4"> mm</label>
+      <span id="tankNote" class="hint"></span>
+    </div>
+    <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="warnings"></div>
+    <div id="view3d"></div>
+    <div class="hint">3D: drag to orbit, right-drag to pan, wheel to zoom. Plan: drag a base piece to move it; [ and ] rotate the selected piece 15°, arrows nudge 5 mm, Delete removes it.</div>
+  </section>
+  <section id="sidePane">
+    <div id="selPanel"><h2>Selected piece</h2><p class="hint">Click a piece in the plan.</p></div>
+    <div id="buildPanel">
+      <h2>Build</h2>
+      <div id="summary"></div>
+      <label title="Every pad left empty gets a low finish cap in the texture of the piece below it"><input type="checkbox" id="finishOn" checked> finish empty pads with a cap</label>
+      <label><input type="checkbox" id="pinsOn" checked> add pins</label>
+      <label>pin Ø <input id="pinD" type="number" min="7" max="8.2" step="0.1" value="7.9" size="4"> mm × 14</label>
+      <label>preview colour <input id="colour" type="color" value="#ff8000"></label>
+      <label>build for <select id="profileSel"></select></label>
+      <p class="hint" id="profileNote">The colour only sets the printer thumbnail. Printers and print profiles are set up under Settings.</p>
+      <button id="buildBtn" class="primary">Build print files</button>
+      <button id="exportLayoutBtn" title="One 3MF with every piece placed as in the tank, to use in CAD or a slicer">Export layout (3MF)</button>
+      <div id="jobView"></div>
+      <h3>Recent builds</h3>
+      <div id="jobs"></div>
+    </div>
+  </section>
+</main>
+<div id="padMenu" class="popover hidden"></div>
+<div id="importModal" class="hidden"></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
