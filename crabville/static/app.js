@@ -357,13 +357,13 @@ async function poll() {
     const ups = (j.uploads || {})[pl.file] || [];
     h += `<div class="plate"><b>${esc((pl.file || pl.three_mf).replace(/\.(bgcode|gcode|3mf)$/, ''))}</b><br>${pl.parts.map(esc).join(', ')}${pl.turned.length ? ' · turned 90°: ' + pl.turned.map(esc).join(', ') : ''}<br>
       ${esc(pl.time)} · ${esc(pl.grams)} g${pl.warnings.length ? `<div class="warn">⚠ ${pl.warnings.map(esc).join('<br>')}</div>` : ''}
-      <div><a href="/files/${j.id}/${encodeURIComponent(pl.three_mf)}">3MF</a>${pl.file ? `<a href="/files/${j.id}/${encodeURIComponent(pl.file)}">${res.ext.slice(1)}</a>` : ''}</div>
+      <div><a href="/files/${j.id}/${encodeURIComponent(pl.three_mf)}">3MF</a>${psBtn(j.id, pl.three_mf)}${pl.file ? `<a href="/files/${j.id}/${encodeURIComponent(pl.file)}">${res.ext.slice(1)}</a>` : ''}</div>
       ${ups.map((u) => `<div class="state-done">on ${esc(u.printer)} as ${esc(u.name)}</div>`).join('')}
       ${pl.file ? (targets.length ? `<div class="sendRow"><select data-p="${pl.file}">${targets.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button data-f="${pl.file}">Send</button></div>`
         : '<div class="hint">No printer uses this profile: add one under Settings to send plates.</div>') : '<div class="hint">Not sliced (no slicer found): open the 3MF in your slicer.</div>'}</div>`;
   }
   if ((j.kind === 'export' || j.kind === 'layout3mf') && j.state === 'done') {
-    h += `<div class="plate">${(res.files || []).map((f) => `<a href="/files/${j.id}/${encodeURIComponent(f)}">${esc(f)}</a>`).join('<br>')}</div>`;
+    h += `<div class="plate">${(res.files || []).map((f) => `<div><a href="/files/${j.id}/${encodeURIComponent(f)}">${esc(f)}</a>${f.endsWith('.3mf') ? psBtn(j.id, f) : ''}</div>`).join('')}</div>`;
     if (j.kind === 'export') {
       h += problemsHtml(res.problems) + `<div class="hint">Assembled orientation, millimetres, bottom at z = 0. After changing it, use Import a model.</div>`;
       h += `<div class="row"><input id="newName" placeholder="name for a new piece" size="22"> <button id="saveNew">Save as new piece</button></div>`;
@@ -373,12 +373,37 @@ async function poll() {
   h += `<div class="log">${esc((j.log || []).slice(-40).join('\n'))}</div>`;
   $('#jobView').innerHTML = h;
   const lg = $('#jobView .log'); lg.scrollTop = lg.scrollHeight;
+  for (const b of $('#jobView').querySelectorAll('button[data-ps]')) b.onclick = () => openInPrusaSlicer(b.dataset.ps, b);
   for (const b of $('#jobView').querySelectorAll('button[data-f]')) b.onclick = () => sendPlate(j.id, b.dataset.f, $('#jobView').querySelector(`select[data-p="${b.dataset.f}"]`).value, b);
   if ($('#saveNew')) {
     if (exportCtx && exportCtx.save && !exportCtx.prompted) { exportCtx.prompted = true; $('#newName').focus(); }
     $('#saveNew').onclick = () => saveAsNew(res.token, $('#newName').value);
   }
   if (j.state === 'queued' || j.state === 'running') pollT = setTimeout(poll, 2500); else loadJobs();
+}
+// "Open in PrusaSlicer": the browser uploads the 3MF to the Printables slicer import service (documented at
+// slicer.printables.com/developers), which keeps it for 30 minutes and returns a prusaslicer:// link that opens it in the app.
+const canOpenInPrusaSlicer = () => !/Android|iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function psBtn(job, file) {
+  return canOpenInPrusaSlicer() ? ` <button class="psBtn" data-ps="/files/${job}/${encodeURIComponent(file)}" title="Uploads this 3MF to slicer.printables.com for 30 minutes and opens it in PrusaSlicer">Open in PrusaSlicer</button>` : '';
+}
+async function openInPrusaSlicer(url, btn) {
+  if (!localStorage.getItem('crabPrintablesOk')) {
+    if (!confirm('Open in PrusaSlicer works through the Printables slicer service (slicer.printables.com).\n\nThis uploads the 3MF file to their server, where it is kept for 30 minutes so PrusaSlicer can download it. Nothing else is sent.\n\nContinue?')) return;
+    localStorage.setItem('crabPrintablesOk', '1');
+  }
+  const label = btn.textContent; btn.disabled = true; btn.textContent = 'sending…';
+  try {
+    const name = decodeURIComponent(url.split('/').pop());
+    const blob = await (await fetch(url)).blob();
+    if (blob.size > 100 * 1024 * 1024) throw new Error('the file is over the 100 MB limit of the service: download the 3MF and open it by hand');
+    const fd = new FormData(); fd.append('file', blob, name); fd.append('file_name', name); fd.append('file_source_name', 'Crabville Generator');
+    const r = await fetch('https://slicer.printables.com/import', { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.prusaslicer_url) throw new Error(j.error || 'HTTP ' + r.status);
+    const a = document.createElement('a'); a.href = j.prusaslicer_url; document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) { alert('Could not open in PrusaSlicer: ' + e.message + '\n\nDownload the 3MF and open it in PrusaSlicer instead.'); }
+  btn.disabled = false; btn.textContent = label;
 }
 async function saveAsNew(token, name) {
   if (!name.trim()) return alert('Give the new piece a name.');

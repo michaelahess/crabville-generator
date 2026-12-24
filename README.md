@@ -13,6 +13,10 @@ them to one or more printers.
   → *Import a model*. Your export is recognised and put back in place automatically.
 * **Printers**: Settings page, any number of printers (PrusaLink, OctoPrint, Moonraker/Klipper), a *Send* drop-down on every plate.
   Files are uploaded only; nothing starts printing.
+* **Open in PrusaSlicer** button on every plate and export 3MF (Windows, macOS, Linux). It uses the
+  [Printables slicer import service](https://slicer.printables.com/developers): clicking it uploads that 3MF to slicer.printables.com,
+  which keeps it for 30 minutes, and opens it in PrusaSlicer. The app asks before the first upload; nothing is sent otherwise.
+  Files over 100 MB can't use it (download the 3MF instead).
 * **Print profiles**: bundled Prusa MK4S / PETG profile, or add your own PrusaSlicer config per printer type.
 
 Status: v0.1. The built-in design and the PrusaLink path were used for real. OctoPrint and Moonraker uploads are

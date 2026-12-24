@@ -4,7 +4,8 @@
   const f = window.fetch.bind(window);
   window.fetch = (u, o) => {
     o = o || {};
-    if ((o.method || 'GET').toUpperCase() === 'POST') o.headers = Object.assign({ 'X-Crabville': '1' }, o.headers || {});
+    const same = typeof u === 'string' && (u.startsWith('/') || u.startsWith(location.origin));   // never add the header to other sites
+    if (same && (o.method || 'GET').toUpperCase() === 'POST') o.headers = Object.assign({ 'X-Crabville': '1' }, o.headers || {});
     return f(u, o);
   };
   window.esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
