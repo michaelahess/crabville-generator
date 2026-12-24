@@ -50,25 +50,50 @@ when you build.
 
 ### The tunnel editor
 
-![Drawing a tunnel](manual/05-tunnel-draw.jpg)
+Press **Draw tunnels**. The piece opens in an editor with a drawing plane at a chosen height (**Drawing level**, in mm, bottom left).
+Drag on the plane to draw the floor of the selected tunnel; the tunnel is shown as a coloured tube with a line down its centre.
+**New tunnel** starts another one in a new colour. Each tunnel has its own width and its own start and end style.
 
-The piece is shown cut open just above the drawing level. Drag on it to draw the tunnel floor at that level. Change the
-level and draw again to ramp up or down. Start or finish a stroke outside the rock to make an opening; a stroke ending inside the
-rock is a dead end. Crossing another tunnel joins it. Choose the width and the end style (cave mouth and so on) per tunnel.
+- Change the **Drawing level** and keep drawing: the tunnel ramps between levels. Different tunnels can sit at different heights.
+- Start or finish a stroke **outside** the rock to make an opening there. An end **inside** the rock is a dead end.
+- A tunnel that crosses another one joins it.
+- With **draw** switched off, dragging orbits the view instead (right-drag pans, the wheel zooms). **show tunnel tubes** turns the
+  tubes off so only the centre lines show.
 
-Press **Preview** to see the real result.
+Three tunnels drawn at different heights: a long branching one (blue), a short one (purple) joining it, and a zig-zag (orange).
 
-![Tunnel preview](manual/06-tunnel-preview.jpg)
+![Three tunnels drawn](manual/05-tunnels-drawn.jpg)
 
-Green ends are openings, red ends are dead ends. The app also reports problems with pin sockets, pad floors and slope. **Done**
-keeps the tunnel, **Cancel** discards it.
+The same tunnels over the piece. The piece is cut open a little above the drawing level so you can see where you are drawing;
+move the level to the top to see the whole piece.
+
+![Tunnels over the cut-open piece](manual/06-tunnels-over-piece.jpg)
+
+![Tunnels over the whole piece](manual/07-tunnels-piece-top.jpg)
+
+Press **Preview** to carve the real result (a few seconds). Green ends are openings, red ends are dead ends. The preview also
+reports problems such as a tunnel running into a pin socket or breaking through a pad floor, or it says "No problems found".
+Orbit around the carved piece to check it from every side.
+
+![Preview, front](manual/08-preview-front.jpg)
+
+![Preview, from above](manual/09-preview-above.jpg)
+
+![Preview, side](manual/10-preview-side.jpg)
+
+![Preview, side 2](manual/11-preview-side-2.jpg)
+
+![Preview, side 3](manual/12-preview-side-3.jpg)
+
+**Done** keeps the tunnels (the piece then shows "Draw tunnels (3)" and is marked as an untested design), **Cancel** discards
+them. Use **Save as new piece...** to keep the result as a library piece.
 
 ## 4. Build and send to a printer
 
 Press **Build print files**. The app checks each piece, packs the parts onto plates for the selected print profile, and
 slices them with PrusaSlicer. Generating large pieces takes minutes the first time; results are cached.
 
-![Plates after a build](manual/09-plates-send.jpg)
+![Plates after a build](manual/15-plates-send.jpg)
 
 Each plate offers:
 
@@ -85,12 +110,12 @@ file for 30 minutes and returns a link that opens it in your slicer. The app ask
 
 Select a piece and press **Download model...**.
 
-![Download result](manual/07-download-model.jpg)
+![Download result](manual/13-download-model.jpg)
 
 You get a 3MF (each part is a separate object) and an STL, in millimetres, in assembled orientation. Edit it in any slicer or
 CAD tool, then use **Import a model...**.
 
-![Import wizard](manual/08-import-wizard.jpg)
+![Import wizard](manual/14-import-wizard.jpg)
 
 - A model from **Download model** is recognised by a short token in the object names (`[cv:xxxxxxxx:main]`) and lined up
   against your original export, even if you moved or turned it.
@@ -121,7 +146,7 @@ Open **Settings** at the top right of the planner.
 
 ### Printers and print profiles
 
-![Settings: printers and profiles](manual/10-settings-printers.jpg)
+![Settings: printers and profiles](manual/16-settings-printers.jpg)
 
 Add as many printers as you have (**Add a printer**): PrusaLink, OctoPrint or Moonraker, with address and key. **Test**
 checks the connection. Keys are stored on your computer and never sent back to the browser.
@@ -133,14 +158,14 @@ one profile and offers only the printers on it.
 
 ### Pieces
 
-![Settings: pieces](manual/11-settings-pieces.jpg)
+![Settings: pieces](manual/17-settings-pieces.jpg)
 
 Built-in pieces can be hidden (layouts that already use them keep working). Your own pieces can be renamed or deleted, and show
 their last verification result.
 
 ### Tank and slicer
 
-![Settings: tank and slicer](manual/12-settings-tank-slicer.jpg)
+![Settings: tank and slicer](manual/18-settings-tank-slicer.jpg)
 
 Set the default tank size (the inside size is what the pieces must fit) and, if PrusaSlicer is not found automatically, the
 command to run it.
