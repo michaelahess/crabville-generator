@@ -25,16 +25,47 @@ file format and protocol).
 
 ## Install
 
-Needs Python 3.10+ and, to slice, [PrusaSlicer](https://www.prusa3d.com/prusaslicer/) (found automatically; without it
-plates are still packed and written as 3MF files).
+You need **Python 3.10 or newer** (3.12 is what this was tested with). [PrusaSlicer](https://www.prusa3d.com/prusaslicer/) is
+optional: with it the app slices plates for you, without it you still get the plates as 3MF files.
+Nothing else needs installing by hand: the first start downloads what it needs, which takes a few minutes.
+
+### Windows
+
+1. Install Python from <https://www.python.org/downloads/>. **On the first screen of the installer, tick "Add python.exe to PATH"**, then Install.
+2. On this page press the green **Code** button, then **Download ZIP**. Right-click the ZIP, **Extract All**.
+3. Open the extracted folder and double-click **run.bat**. A black window opens and sets things up (first time only, a few minutes).
+4. When it says it is starting, open <http://127.0.0.1:8096> in your browser. Closing the black window stops the app.
+
+If Windows warns about an unknown app, choose **More info**, then **Run anyway**. Windows support is written but has not been tested by the author.
+
+### Mac
+
+1. Install Python from <https://www.python.org/downloads/> (the Mac's built-in Python is too old).
+2. Press the green **Code** button, then **Download ZIP**, and double-click the ZIP in Downloads to unpack it.
+3. Open **Terminal** (press Cmd+Space, type Terminal). Type `cd ` (with a space), drag the unpacked folder onto the Terminal window, press Enter.
+4. Type `sh run.sh` and press Enter. The first time takes a few minutes.
+5. Open <http://127.0.0.1:8096> in your browser. Press Ctrl+C in Terminal to stop the app.
+
+### Linux
+
+Debian, Ubuntu and Mint (other distributions: install Python 3, its `venv` module, and git with your package manager):
 
 ```sh
-./run.sh                      # first run creates .venv and installs requirements
-# or: pip install -r requirements.txt && python -m crabville
+sudo apt install python3 python3-venv git
+git clone https://github.com/michaelahess/crabville-generator.git
+cd crabville-generator
+./run.sh
 ```
 
-Open http://127.0.0.1:8096. On first start it builds the previews of the built-in pieces (about a minute). Generating a piece
-for printing takes 1-3 minutes the first time (then cached).
+Then open <http://127.0.0.1:8096>. Ctrl+C stops it. PrusaSlicer is available as a Flatpak or AppImage; if the app doesn't find it,
+see the *Slicer* section of the Settings page.
+
+### Every time after that
+
+Run the same launcher again (`run.bat`, or `sh run.sh`) and open the same address. On the very first start the app also builds
+previews of the built-in pieces (about a minute). Generating a piece for printing takes 1-3 minutes the first time, then it is cached.
+
+If something goes wrong, the black window or Terminal shows the error; include it when you ask for help.
 
 Settings: `CRABVILLE_DATA` (data folder, default `~/.crabville`), `CRABVILLE_LISTEN` (default `127.0.0.1:8096`),
 `CRABVILLE_PASSWORD` (HTTP basic auth, user `crab`), `CRABVILLE_ALLOWED_HOSTS` (extra Host names behind a proxy),
