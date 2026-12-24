@@ -72,3 +72,6 @@ pip install pytest && python -m pytest tests
 and sharing under the same terms; **commercial use is not allowed** (for example selling the software, or selling prints made with
 it as a business). This is a source-available license, not an OSI "open source" one. Contact the author for commercial licensing.
 The bundled three.js (`crabville/static/vendor`) is MIT licensed.
+
+<!-- Printables ownership verification: keep this link in place, Printables re-checks it daily -->
+Printables: https://www.printables.com/app/m78e6R6
