@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crabville Generator: plan and print modular rock habitats</title>
+<meta name="description" content="Plan a modular rock habitat from stackable 3D-printable pieces, make your own pieces, verify them, slice the plates and send them to your printers. Free for noncommercial use.">
+<!-- PRINTABLES VERIFICATION: put the exact printables:app meta tag from the Printables form here, then redeploy. Keep it in place: Printables re-checks daily. -->
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 17px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; background: #1d1f22; color: #e6e2dc; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 40px; margin: 0 0 6px; color: #f0b070; }
+  h2 { margin: 38px 0 8px; color: #f0b070; font-size: 22px; }
+  .lead { font-size: 20px; color: #cfc6bb; margin: 0 0 24px; }
+  a { color: #f0b070; }
+  .btn { display: inline-block; background: #b8641e; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; margin: 4px 8px 4px 0; }
+  .btn.alt { background: #34302b; border: 1px solid #5a5148; }
+  code, pre { background: #2c2925; border-radius: 4px; }
+  code { padding: 1px 5px; } pre { padding: 12px 14px; overflow-x: auto; font-size: 15px; }
+  li { margin: 6px 0; }
+  .note { background: #2c2925; border-left: 3px solid #b8641e; padding: 8px 14px; border-radius: 4px; color: #cfc6bb; font-size: 15px; }
+  footer { margin-top: 48px; color: #9a9085; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Crabville Generator</h1>
+  <p class="lead">Plan a modular rock habitat from stackable, 3D-printable pieces. Made for vampire crabs, good for any terrarium or aquarium.</p>
+  <p><a class="btn" href="https://github.com/michaelahess/crabville-generator#install">Install it</a>
+     <a class="btn alt" href="https://github.com/michaelahess/crabville-generator">Source on GitHub</a></p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><b>Plan:</b> place pieces in a top-down plan of your tank, stack them on each other's pads, see it in 3D.</li>
+    <li><b>Generate:</b> the starter set is built from code, so every piece can be re-rolled with a new random variation, switched between
+      <i>strata</i> and <i>smooth</i> textures, and given tunnels you draw yourself.</li>
+    <li><b>Make your own pieces:</b> save a variation as a new piece, or import an STL or 3MF you changed in a slicer or CAD tool.
+      Download a piece, edit it elsewhere, bring it back.</li>
+    <li><b>Verified:</b> every piece is checked before it is accepted: a sound solid, the right units, and the pin sockets and footprints that let
+      pieces stack still intact.</li>
+    <li><b>Print:</b> packs the parts onto plates, slices them with PrusaSlicer, and sends them to one or many printers
+      (PrusaLink, OctoPrint, Moonraker). Files are uploaded only; nothing starts printing. An <i>Open in PrusaSlicer</i> button is on every plate.</li>
+  </ul>
+
+  <h2>Install</h2>
+  <p>It runs on your own computer, in your browser. You need Python 3.10 or newer and, to slice, PrusaSlicer (without it you still get 3MF plates).</p>
+  <pre>git clone https://github.com/michaelahess/crabville-generator
+cd crabville-generator
+./run.sh</pre>
+  <p>Then open <code>http://127.0.0.1:8096</code>. Full instructions, settings and the security notes are in the
+     <a href="https://github.com/michaelahess/crabville-generator#readme">README</a>.</p>
+
+  <h2>License and status</h2>
+  <p>Free for personal, hobby, educational and charitable use under the
+     <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a> license. Commercial use is not allowed.</p>
+  <p class="note">Early release (v0.1). The printing pipeline and PrusaLink uploads have been used for real; OctoPrint and Moonraker uploads are tested only
+     against mock servers; Bambu Lab printers are not supported.</p>
+
+  <footer>Crabville Generator is an independent project. PrusaSlicer, Printables and PrusaLink are trademarks of Prusa Research.</footer>
+</main>
+</body>
+</html>
