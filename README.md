@@ -58,6 +58,8 @@ own pieces (all pass) and `tests/test_verify.py` breaks pieces on purpose (block
 holes, inside-out) and expects each to fail. A piece that fails only the interface checks can still be saved as a stand-alone
 decoration. Passing is no guarantee that it prints well: look at the slice.
 
+A visual walkthrough with screenshots is in [docs/user-manual.md](docs/user-manual.md).
+
 See [docs/making-pieces.md](docs/making-pieces.md) to design your own, and [docs/round-trip.md](docs/round-trip.md) for the edit-and-import workflow.
 
 ## Tests
