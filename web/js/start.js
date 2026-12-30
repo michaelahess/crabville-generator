@@ -13,12 +13,12 @@ box.innerHTML = `<div style="font-size:26px;color:#f0b070;margin-bottom:10px">Cr
   <div id="cvSub" style="margin-top:10px;color:#9a9085;font-size:13px;max-width:520px"></div>`;
 document.body.appendChild(box);
 // Progress: the engine reports stages; the big download inside a stage has no byte counts, so the bar also creeps toward the next stage.
-const STAGES = [['Starting Python', 4], ['Loading numpy and scipy', 12], ['Starting the geometry kernel', 62], ['Installing trimesh', 70], ['Loading Crabville', 76], ['Ready', 100]];
+const STAGES = [['Starting Python', 4], ['Loading numpy and scipy', 12], ['Starting the geometry kernel', 45], ['Installing trimesh', 50], ['Loading Crabville', 55], ['Ready', 100]];
 let floor = 2, ceil = 12, shown = 2; const t0 = Date.now();
 const setBar = (p) => { shown = Math.max(shown, Math.min(100, p)); const b = box.querySelector('#cvBar'); if (b) b.style.width = shown + '%'; };
 const creep = setInterval(() => {
   if (!box.isConnected) return clearInterval(creep);
-  setBar(shown + (ceil - 1 - shown) * 0.04);                      // slows down as it nears the next stage
+  setBar(shown + (ceil - 1 - shown) * 0.02);                      // slows down as it nears the next stage
   const t = box.querySelector('#cvTime'); if (t) t.textContent = Math.round((Date.now() - t0) / 1000) + ' s';
 }, 500);
 const stage = (text) => {
