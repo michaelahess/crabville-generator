@@ -40,5 +40,5 @@ vendor files are cached for a day).
 ## Limits
 
 * One thread: generation is about 1.3x slower than native single-thread (a small piece 15 s, the tunnel base about 70 s).
-* Memory: the largest piece (A1, a 34M-cell grid, 2.5M triangles) needs several GB; browsers may refuse on small machines. Failures come back as a failed job, not a hang.
+* The largest piece (A1, a 34M-cell grid, 2.2M triangles) took about 10 minutes in Chrome on a Mac (5.5 minutes under Node, 3.7 natively) and passed all checks; it needs a few GB of memory, so small machines or phones may refuse. A failure comes back as a failed job, not a hang.
 * First visit downloads Pyodide, numpy and scipy from jsDelivr (about 40 MB), cached afterwards.
