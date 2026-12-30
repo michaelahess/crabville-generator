@@ -34,8 +34,9 @@ node tests/node_smoke.mjs full         # the Python stack under Node: export, tu
 ```
 
 `web/dist` is a plain static site. Deploy it anywhere; on Cloudflare Pages: `npx wrangler pages deploy web/dist --project-name <name>`.
-The service worker must be served from the site root (build.py puts `sw.js` there) and `_headers` sets cache rules (engine files revalidate,
-vendor files are cached for a day).
+The service worker must be served from the site root (build.py puts `sw.js` there). `build.py` serves the scripts, styles and Python zip from
+versioned folders (`/static-<id>/`, `/web-<id>/`) because a Cloudflare zone's *Browser Cache TTL* keeps `.css/.js/.zip` for hours whatever
+the headers say; the HTML pages are never cached, so they always point at a matching set. `_headers` makes everything else revalidate.
 
 ## Limits
 

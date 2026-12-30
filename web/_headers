@@ -1,13 +1,5 @@
-/sw.js
-  Cache-Control: no-cache
-/web/*
-  Cache-Control: no-cache
-/web/vendor/*
-  Cache-Control: public, max-age=86400
-/static/vendor/*
-  Cache-Control: public, max-age=86400
-/catalog/*
-  Cache-Control: public, max-age=3600
+# Everything revalidates on each load (a 304 costs almost nothing): pages, scripts and the Python zip must always match each other.
 /*
+  Cache-Control: no-cache
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer

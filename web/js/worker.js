@@ -18,13 +18,14 @@ function scheduleFlush() {
   }, 400);
 }
 
-async function start(base) {
+async function start() {
+  const here = new URL('./', import.meta.url).href, root = new URL('/', import.meta.url).href;
   const post = (status) => postMessage({ type: 'status', text: status });
   const { loadPyodide } = await import(PYODIDE + 'pyodide.mjs');
-  const { default: ManifoldModule } = await import(base + 'web/vendor/manifold.js');
-  const get = async (u, text) => { const r = await fetch(base + u, { cache: 'no-cache' }); if (!r.ok) throw new Error(`could not load ${u} (HTTP ${r.status})`); return text ? r.text() : r.arrayBuffer(); };
+  const { default: ManifoldModule } = await import(here + 'vendor/manifold.js');
+  const get = async (u, text) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(`could not load ${u} (HTTP ${r.status})`); return text ? r.text() : r.arrayBuffer(); };
   const wheel = 'trimesh-5.2.6-py3-none-any.whl';
-  const [pySource, wheelBytes, catalogJson] = await Promise.all([get('web/py.zip'), get('web/vendor/' + wheel), get('catalog/index.static.json', true)]);
+  const [pySource, wheelBytes, catalogJson] = await Promise.all([get(here + 'py.zip'), get(here + 'vendor/' + wheel), get(root + 'catalog/index.static.json', true)]);
   py = await bootPython({ loadPyodide, indexURL: PYODIDE, ManifoldModule, wheelName: wheel, wheelBytes, pySource, catalogJson, persist: true, onStatus: post });
   wb = py.pyimport('webbackend');
   globalThis.onJobLine = (jid, line) => postMessage({ type: 'job-log', id: jid, line });
@@ -64,7 +65,7 @@ async function runPending() {
 let chain = Promise.resolve();
 onmessage = (e) => {
   const m = e.data;
-  if (m.type === 'start') chain = chain.then(() => start(m.base)).catch((err) => postMessage({ type: 'fatal', error: String(err.message || err) }));
+  if (m.type === 'start') chain = chain.then(() => start()).catch((err) => postMessage({ type: 'fatal', error: String(err.message || err) }));
   else if (m.type === 'request') chain = chain.then(() => request(m));
   else if (m.type === 'debug') chain = chain.then(() => { let out; try { out = String(py.runPython(m.code)); } catch (err) { out = 'ERR ' + err.message; } postMessage({ type: 'debug', id: m.id, out }); });
 };

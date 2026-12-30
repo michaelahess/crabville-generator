@@ -74,12 +74,33 @@ def main():
     cat = catalog_dir(a.catalog)
     shutil.copytree(cat, os.path.join(out, "catalog"), ignore=shutil.ignore_patterns("stats.json"))
     os.replace(os.path.join(out, "catalog", "index.json"), os.path.join(out, "catalog", "index.static.json"))
+    # Versioned asset paths. The zone's Browser Cache TTL keeps .css/.js/.zip for hours whatever the headers say, so every
+    # build serves them from new URLs (/static-<id>/, /web-<id>/): pages (never cached) always point at a matching set.
+    import hashlib
+    h = hashlib.sha1()
+    for d in ("static", "web"):
+        for dp, _, fs in sorted(os.walk(os.path.join(out, d))):
+            for f in sorted(fs):
+                h.update(open(os.path.join(dp, f), "rb").read())
+    bid = h.hexdigest()[:8]
+    for dp, _, fs in os.walk(os.path.join(out, "static")):
+        if os.sep + "vendor" in dp:
+            continue
+        for f in fs:
+            if f.endswith((".js", ".css", ".html")):
+                fp = os.path.join(dp, f)
+                t = open(fp).read()
+                open(fp, "w").write(t.replace("/static/", f"/static-{bid}/"))
+    os.rename(os.path.join(out, "static"), os.path.join(out, f"static-{bid}"))
+    os.rename(os.path.join(out, "web"), os.path.join(out, f"web-{bid}"))
+    print("build id", bid)
     # pages: same HTML as the self-hosted version, the app script started through the engine
     for src, dst in (("index.html", "index.html"), ("settings.html", "settings.html")):
         h = open(os.path.join(ROOT, "crabville", "static", src)).read()
         h = re.sub(r'<script (?:type="module" )?src="/static/(app|settings)\.js"></script>',
                    r'<script type="module" src="/web/start.js" data-app="/static/\1.js"></script>', h)
         assert "/web/start.js" in h, src
+        h = h.replace("/web/", f"/web-{bid}/").replace("/static/", f"/static-{bid}/")
         h = h.replace("<title>", '<meta name="printables:app" content="https://www.printables.com/app/m78e6R6">\n<title>', 1)
         open(os.path.join(out, dst), "w").write(h)
     # project page, docs and the headers file

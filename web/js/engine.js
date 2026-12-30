@@ -3,7 +3,7 @@
 const JOBID = /^[0-9]{6}-[0-9]{6}-[0-9a-f]{4}$/;
 
 export function startEngine({ onStatus, onFatal }) {
-  const worker = new Worker('/web/worker.js', { type: 'module' });
+  const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   const jobs = new Map();                       // id -> {id, kind, state, name, queued, ended, result, log[]}
   const waiting = new Map();                    // request id -> resolve
   let seq = 0, dead = false;
@@ -21,7 +21,7 @@ export function startEngine({ onStatus, onFatal }) {
       else if (m.type === 'job-done') { const j = jobs.get(m.id); if (j) Object.assign(j, { state: m.view.state, result: m.view.result, ended: Date.now() / 1000 }); }
     };
     worker.onerror = (e) => { dead = true; const msg = 'The engine stopped (' + (e.message || 'out of memory?') + '). Reload the page to restart it.'; onFatal(msg); reject(new Error(msg)); };
-    worker.postMessage({ type: 'start', base: location.origin + '/' });
+    worker.postMessage({ type: 'start' });
   });
 
   const json = (obj, status = 200) => ({ status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, body: new TextEncoder().encode(JSON.stringify(obj)).buffer });
