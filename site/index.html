@@ -28,7 +28,8 @@
 <main>
   <h1>Crabville Generator</h1>
   <p class="lead">Plan a modular rock habitat from stackable, 3D-printable pieces. Made for vampire crabs, good for any terrarium or aquarium.</p>
-  <p><a class="btn" href="https://github.com/michaelahess/crabville-generator#install">Install it</a>
+  <p><a class="btn" href="/">Open the app</a>
+     <a class="btn alt" href="https://github.com/michaelahess/crabville-generator#install-the-self-hosted-version">Self-hosted version</a>
      <a class="btn alt" href="https://github.com/michaelahess/crabville-generator">Source on GitHub</a></p>
 
   <h2>What it does</h2>
@@ -41,11 +42,15 @@
     <li><b>Verified:</b> every piece is checked before it is accepted: a sound solid, the right units, and the pin sockets and footprints that let
       pieces stack still intact.</li>
     <li><b>Print:</b> packs the parts onto plates, slices them with PrusaSlicer, and sends them to one or many printers
-      (PrusaLink, OctoPrint, Moonraker). Files are uploaded only; nothing starts printing. An <i>Open in PrusaSlicer</i> button is on every plate.</li>
+      (PrusaLink, OctoPrint, Moonraker) in the self-hosted version. Files are uploaded only; nothing starts printing. In both versions an <i>Open in PrusaSlicer</i> button is on every export.</li>
   </ul>
 
-  <h2>Install</h2>
-  <p>It runs on your own computer, in your browser. You need Python 3.10 or newer and, to slice, PrusaSlicer (without it you still get 3MF plates).</p>
+  <h2>Two ways to use it</h2>
+  <p><b>In your browser:</b> <a href="/">open the app</a>. Nothing to install and nothing is uploaded: Python and the geometry kernel run inside the page
+     (WebAssembly). The first visit downloads about 40 MB, then it starts from the browser cache. Your pieces and layouts stay in this browser; Settings has a backup.
+     Generating a large piece takes a minute or more, and the biggest one (the cave base) needs a computer with a few GB of free memory.</p>
+  <p><b>Self-hosted:</b> run it on your own computer to also pack plates, slice them with PrusaSlicer and send them to your printers
+     (PrusaLink, OctoPrint, Moonraker). You need Python 3.10 or newer.</p>
   <pre>git clone https://github.com/michaelahess/crabville-generator
 cd crabville-generator
 ./run.sh</pre>

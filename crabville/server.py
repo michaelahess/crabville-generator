@@ -18,6 +18,9 @@ import crabrock as cr
 
 LISTEN = os.environ.get("CRABVILLE_LISTEN", "127.0.0.1:8096")
 PASSWORD = os.environ.get("CRABVILLE_PASSWORD", "")
+WEB = os.environ.get("CRABVILLE_WEB") == "1"       # the browser build (Pyodide): same routes, no subprocesses, no printers, no slicer
+PENDING = []                                        # browser build: jobs created by a request, run right after its response
+NOT_IN_BROWSER = "this is the browser version: slicing and sending to printers are in the self-hosted version (see the project page)"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -57,11 +60,18 @@ def new_job(req):
     json.dump(req, open(os.path.join(job_dir(jid), "request.json"), "w"), indent=1)
     job_state(jid, id=jid, kind=req.get("kind", "build"), state="queued", queued=time.time(),
               name=(req.get("layout") or {}).get("name", "") or (req.get("piece") or {}).get("id", ""))
-    Q.put(jid)
+    if WEB:
+        PENDING.append(jid)
+    else:
+        Q.put(jid)
     return jid
 
 
 def run_module(mod, d, timeout):
+    if WEB:                      # no subprocesses in the browser: run the same module in this interpreter
+        import importlib
+        importlib.import_module(mod).main(d)
+        return subprocess.CompletedProcess([], 0, "", "")
     env = dict(os.environ, CRABVILLE_DATA=settings.DATA)
     return subprocess.run([PY, "-m", mod, d], env=env, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
 
@@ -203,8 +213,10 @@ def library_view():
 
 def public_settings():
     s = settings.load()
+    if WEB:
+        return dict(tank=s["tank"], slicer=dict(cmd="", found=False, using=""), colour=s["colour"], profiles=s["profiles"], printers=[],
+                    types={}, version=__version__, data="this browser", protected=False, web=True)
     pr = [dict(p, has_key=settings.has_key(p["id"])) for p in s["printers"]]
-    from . import settings as st
     import plates
     sl = plates.find_slicer(s["slicer"].get("cmd", ""))
     return dict(tank=s["tank"], slicer=dict(cmd=s["slicer"].get("cmd", ""), found=bool(sl), using=" ".join(sl) if sl else ""),
@@ -438,6 +450,9 @@ class H(BaseHTTPRequestHandler):
 
     def post(self, p, b):
         s = settings.load()
+        if WEB and (p in ("/api/build", "/api/upload", "/api/printers", "/api/printers/delete", "/api/printers/test", "/api/catalog/rebuild")
+                    or p.startswith("/api/profiles")):
+            return self.json({"error": NOT_IN_BROWSER}, 400)
         if p == "/api/layouts":
             name = str(b.get("name") or "").strip()
             if not name or len(name) > 60 or not re.match(r"^[\w .,+()-]+$", name):

@@ -1,0 +1,5 @@
+# Everything revalidates on each load (a 304 costs almost nothing): pages, scripts and the Python zip must always match each other.
+/*
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

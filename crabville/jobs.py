@@ -18,9 +18,12 @@ import crabrock as cr
 
 JOB = None
 LOG = None
+PROGRESS = None          # browser build: called with each log line so the page can show progress while the job runs
 
 
 def log(*a):
+    if PROGRESS:
+        PROGRESS(" ".join(str(x) for x in a))
     if LOG:
         LOG.write(time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a) + "\n")
     else:
@@ -239,7 +242,18 @@ def layout_3mf(req):
             objs.append(dict(name=f"{p['id']}{'' if k == 'main' else ' ' + k} ({p['uid']})", mesh=m))
     name = "".join(c if c.isalnum() or c in "-_ " else "_" for c in (lay.get("name") or "layout")).strip() or "layout"
     meshio.write_3mf(os.path.join(JOB, f"{name}.3mf"), objs, {"Title": f"Crabville layout {name}", "Application": "Crabville Generator"})
-    return dict(files=[f"{name}.3mf"], objects=len(objs))
+    files = [f"{name}.3mf"]
+    pins = lay.get("pins") or {}
+    npins = count_pins(pieces) if pins.get("on") else 0
+    if npins:                                  # the pins that join the pieces, as their own file (they are not part of the assembled model)
+        d = float(pins.get("d") or 7.9)
+        if not 7.0 <= d <= 8.2:
+            raise ValueError("pin diameter should be 7.0-8.2 mm (sockets are 8.2)")
+        fn = f"pins {npins}x{d:g}.stl"
+        pins_mesh(npins, d).export(os.path.join(JOB, fn))
+        files.append(fn)
+        log(f"pins: {npins} x {d:g} mm")
+    return dict(files=files, objects=len(objs), pins=npins)
 
 
 # ---------- catalog / preview ----------

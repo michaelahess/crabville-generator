@@ -14,6 +14,10 @@ import json, os, re, shutil, stat, threading, time
 from . import GEN
 
 DATA = os.path.abspath(os.path.expanduser(os.environ.get("CRABVILLE_DATA", "~/.crabville")))
+# Browser build only: folders that are rebuilt on demand live in a separate, non-persistent location (CRABVILLE_TMP),
+# so the browser keeps just the user's own data (settings, library, layouts, exports for the round trip).
+TMP = os.environ.get("CRABVILLE_TMP", "")
+EPHEMERAL = ("catalog", "cache", "jobs", "previews", "imports")
 LOCK = threading.RLock()
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,39}$")
 SUBDIRS = ("catalog", "cache", "jobs", "layouts", "previews", "library", "exports", "imports", "profiles", "secrets")
@@ -34,13 +38,18 @@ DEFAULTS = {
 
 
 def path(*a):
+    if TMP and a and a[0] in EPHEMERAL:
+        return os.path.join(TMP, *a)
     return os.path.join(DATA, *a)
 
 
 def ensure_dirs():
     for d in SUBDIRS:
         os.makedirs(path(d), exist_ok=True)
-    os.chmod(path("secrets"), 0o700)
+    try:
+        os.chmod(path("secrets"), 0o700)
+    except OSError:
+        pass
 
 
 def load():
