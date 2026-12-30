@@ -1,0 +1,7 @@
+{
+  "name": "crabville-web",
+  "private": true,
+  "description": "Dev dependencies for the browser build's tests. The site itself needs no npm packages.",
+  "type": "module",
+  "devDependencies": { "pyodide": "314.0.8", "manifold-3d": "4.0.0" }
+}

@@ -1,5 +1,7 @@
 # Crabville Generator
 
+**Use it in your browser, nothing to install: <https://crabville.hessfamily.info>**  ·  or run the self-hosted version (below) to also slice plates and send them to your printers.
+
 Plan a modular rock habitat (made for vampire crabs, good for any terrarium or aquarium) from stackable,
 3D-printable pieces. Place pieces in a top-down tank plan, stack them on each other's pads, generate random
 variations, draw your own tunnels, bring back models you changed in a slicer or CAD, then slice the plates and send
@@ -23,7 +25,22 @@ Status: v0.1. The built-in design and the PrusaLink path were used for real. Oct
 covered by tests against a mock server, not yet by real printers. Bambu Lab printers are not supported (they need a different
 file format and protocol).
 
-## Install
+## Two ways to use it
+
+| | Browser version | Self-hosted version |
+|---|---|---|
+| Where | <https://crabville.hessfamily.info> (or build it yourself: [web/README.md](web/README.md)) | this repository, run on your computer |
+| Install | none | Python 3.10+, see below |
+| Plan, 3D view, random variations, tunnel editor | yes | yes |
+| Verify, import models, round trip, your own pieces | yes (stored in your browser; backup/restore in Settings) | yes (stored in `~/.crabville`) |
+| Download pieces and layouts (3MF/STL), *Open in PrusaSlicer* | yes | yes |
+| Pack plates, slice with PrusaSlicer, send to printers | no | yes |
+| Speed | the same Python code runs inside the page: about 1.3x slower than native, one thread | native, all cores |
+
+Both run the same `crabville/` Python package and the same page. The browser version loads Python (Pyodide) and the manifold geometry
+kernel as WebAssembly, runs everything on your computer, and uploads nothing.
+
+## Install the self-hosted version
 
 You need **Python 3.10 or newer** (3.12 is what this was tested with). [PrusaSlicer](https://www.prusa3d.com/prusaslicer/) is
 optional: with it the app slices plates for you, without it you still get the plates as 3MF files.
@@ -96,7 +113,8 @@ See [docs/making-pieces.md](docs/making-pieces.md) to design your own, and [docs
 ## Tests
 
 ```sh
-pip install pytest && python -m pytest tests
+pip install pytest && python -m pytest tests      # the Python package
+cd web && npm install && node tests/node_smoke.mjs full   # the browser build's Python stack under Node (exports, preview, import, library)
 ```
 
 ## License

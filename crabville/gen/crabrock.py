@@ -1237,7 +1237,10 @@ def _level_set(g, lo, h):
         c11 = g[i, j + 1, k + 1] * (1 - a) + g[i + 1, j + 1, k + 1] * a
         return (c00 * (1 - b) + c10 * b) * (1 - cc) + (c01 * (1 - b) + c11 * b) * cc
 
-    m = mf.Manifold.level_set(f, [*lo, *hi], h * 1.25)
+    if hasattr(mf.Manifold, "level_set_grid"):       # browser build: the sampling runs in JavaScript, not through Python
+        m = mf.Manifold.level_set_grid(g, lo, h, h * 1.25)
+    else:
+        m = mf.Manifold.level_set(f, [*lo, *hi], h * 1.25)
     m = m ^ mf.Manifold.cube([600, 600, 600]).translate([-300, -300, 0])
     return sorted(m.decompose(), key=lambda p: -p.volume())[0]
 

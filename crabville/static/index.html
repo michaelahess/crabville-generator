@@ -11,7 +11,8 @@
 <body>
 <header>
   <h1>Crabville Generator</h1>
-  <span class="sub">place the rock pieces, stack them on their pads, make your own, build print files, send them to your printers</span>
+  <span class="sub selfhosted">place the rock pieces, stack them on their pads, make your own, build print files, send them to your printers</span>
+  <span class="sub webonly">place the rock pieces, stack them on their pads, make your own, download them as 3D print files</span>
   <span class="grow"></span>
   <label>Layout <input id="layoutName" placeholder="name" size="14"></label>
   <button id="saveLayout">Save</button>
@@ -45,18 +46,19 @@
   <section id="sidePane">
     <div id="selPanel"><h2>Selected piece</h2><p class="hint">Click a piece in the plan.</p></div>
     <div id="buildPanel">
-      <h2>Build</h2>
+      <h2><span class="selfhosted">Build</span><span class="webonly">Export</span></h2>
       <div id="summary"></div>
       <label title="Every pad left empty gets a low finish cap in the texture of the piece below it"><input type="checkbox" id="finishOn" checked> finish empty pads with a cap</label>
       <label><input type="checkbox" id="pinsOn" checked> add pins</label>
       <label>pin Ø <input id="pinD" type="number" min="7" max="8.2" step="0.1" value="7.9" size="4"> mm × 14</label>
-      <label>preview colour <input id="colour" type="color" value="#ff8000"></label>
-      <label>build for <select id="profileSel"></select></label>
-      <p class="hint" id="profileNote">The colour only sets the printer thumbnail. Printers and print profiles are set up under Settings.</p>
-      <button id="buildBtn" class="primary">Build print files</button>
-      <button id="exportLayoutBtn" title="One 3MF with every piece placed as in the tank, to use in CAD or a slicer">Export layout (3MF)</button>
+      <label class="selfhosted">preview colour <input id="colour" type="color" value="#ff8000"></label>
+      <label class="selfhosted">build for <select id="profileSel"></select></label>
+      <p class="hint selfhosted" id="profileNote">The colour only sets the printer thumbnail. Printers and print profiles are set up under Settings.</p>
+      <button id="buildBtn" class="primary selfhosted">Build print files</button>
+      <button id="exportLayoutBtn" class="webprimary" title="One 3MF with every piece placed as in the tank, to use in CAD or a slicer. The pins come as a separate STL.">Export layout (3MF)</button>
+      <p class="hint webonly">Each piece also has a <i>Download model</i> button when you select it. Slice the files in PrusaSlicer, Orca or any slicer.</p>
       <div id="jobView"></div>
-      <h3>Recent builds</h3>
+      <h3><span class="selfhosted">Recent builds</span><span class="webonly">Recent exports</span></h3>
       <div id="jobs"></div>
     </div>
   </section>

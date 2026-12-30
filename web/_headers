@@ -1,0 +1,13 @@
+/sw.js
+  Cache-Control: no-cache
+/web/*
+  Cache-Control: no-cache
+/web/vendor/*
+  Cache-Control: public, max-age=86400
+/static/vendor/*
+  Cache-Control: public, max-age=86400
+/catalog/*
+  Cache-Control: public, max-age=3600
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

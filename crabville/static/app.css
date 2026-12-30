@@ -1,4 +1,10 @@
 * { box-sizing: border-box; }
+/* self-hosted only / browser version only (the browser build puts class "web" on <html>) */
+.webonly { display: none; }
+.web .webonly { display: inline; }
+.web .selfhosted { display: none !important; }
+.web p.webonly, .web div.webonly { display: block; }
+.web .webprimary { background: #b8641e; border-color: #d27a2e; color: #fff; font-weight: 600; padding: 6px 14px; margin: 8px 0; }
 body { margin: 0; font: 14px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif; background: #1d1f22; color: #e6e2dc; }
 header { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: #2a2622; border-bottom: 1px solid #3c362f; flex-wrap: wrap; }
 header h1 { margin: 0; font-size: 18px; color: #f0b070; }

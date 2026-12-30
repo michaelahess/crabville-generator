@@ -111,6 +111,20 @@ function drawSlicer() {
 }
 $('#slSave').onclick = async () => { const r = await api('/api/settings', { slicer: { cmd: $('#slCmd').value } }); $('#slMsg').textContent = r.error || 'saved'; load(); };
 function drawAbout() {
+  if (SET.web) {
+    $('#aboutBox').innerHTML = `<p>Crabville Generator ${esc(SET.version)}, browser version. Everything runs in this browser: nothing is uploaded, and your pieces, layouts and settings are stored in this browser only.
+      Clearing the site's data deletes them, so keep a backup.</p>
+      <div class="row"><button id="bkDown">Download a backup</button> <label>restore from a backup <input type="file" id="bkFile" accept=".zip"></label> <span id="bkMsg" class="hint"></span></div>
+      <p class="hint">The self-hosted version adds slicing and sending plates to your printers: see <a href="/about/">the project page</a>.</p>`;
+    $('#bkDown').onclick = () => { location.href = '/api/backup'; };
+    $('#bkFile').onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      if (!confirm('Restore this backup? It replaces your pieces, layouts and settings in this browser.')) { e.target.value = ''; return; }
+      const r = await (await fetch('/api/restore', { method: 'POST', body: f })).json();
+      $('#bkMsg').className = 'hint ' + (r.ok ? 'ok' : 'bad'); $('#bkMsg').textContent = r.ok ? `restored (${r.files} files)` : (r.error || 'failed'); if (r.ok) load();
+    };
+    return;
+  }
   $('#aboutBox').innerHTML = `<p>Crabville Generator ${esc(SET.version)}. Data folder: <code>${esc(SET.data)}</code>.
     ${SET.protected ? 'Password protection is on.' : 'No password is set: keep it on this computer, or set CRABVILLE_PASSWORD before listening on a network.'}</p>`;
 }

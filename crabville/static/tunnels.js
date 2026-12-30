@@ -192,7 +192,7 @@ export function openTunnelEditor(piece, mod, glbUrl, onDone) {
   $('#tTube').onchange = () => drawStrokes();
   $('#tPrev').onclick = async () => {
     const tun = clean(); $('#tPrev').disabled = true; $('#tWarn').innerHTML = '';
-    $('#tPrevState').textContent = 'building a quick preview on the server (about 20-90 s)…';
+    $('#tPrevState').textContent = 'building a quick preview (about 20-90 s)…';
     const t0 = Date.now();
     try {
       const r = await (await fetch('/api/preview', { method: 'POST', body: JSON.stringify({ id: piece.id, style: piece.style, var: piece.var, tunnels: tun.map(({ w, pts, ends }) => ({ w, pts, ends })) }) })).json();

@@ -4,3 +4,7 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 data/
+web/node_modules/
+web/dist/
+web/.cache/
+web/py.zip
