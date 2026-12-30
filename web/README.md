@@ -43,3 +43,19 @@ the headers say; the HTML pages are never cached, so they always point at a matc
 * One thread: generation is about 1.3x slower than native single-thread (a small piece 15 s, the tunnel base about 70 s).
 * The largest piece (A1, a 34M-cell grid, 2.2M triangles) took about 10 minutes in Chrome on a Mac (5.5 minutes under Node, 3.7 natively) and passed all checks; it needs a few GB of memory, so small machines or phones may refuse. A failure comes back as a failed job, not a hang.
 * First visit downloads Pyodide, numpy and scipy from jsDelivr (about 40 MB), cached afterwards.
+
+## Deploying (the maintainer's site)
+
+Live at <https://crabville.hessfamily.info>: Cloudflare Pages project `crabville-generator` (direct upload, no Git integration), custom domain on
+the personal `hessfamily.info` zone. Merging to `main` does **not** deploy; deploy by hand:
+
+```sh
+python web/build.py
+cd web && CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... npx wrangler pages deploy dist --project-name crabville-generator --branch main
+```
+
+Then open the site in a fresh browser profile once (cold start about 40 s) and run one export. Keep in place: the `printables:app` meta tag in the page head
+(added by build.py) and the Printables link at the bottom of the README. Printables re-checks them. Printables listing: <https://www.printables.com/app/m78e6R6>.
+
+Known sharp edges: the zone's Browser Cache TTL (hence the versioned folders), one engine per browser (Web Lock), and a rare "engine stopped"
+message on the first load right after an update (a reload clears it; cause not found).
