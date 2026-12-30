@@ -5,6 +5,12 @@ make your own variations, check that everything still fits together, and send pl
 
 The screenshots below are from the running app with the bundled pieces and a few test pieces and printers.
 
+> **Browser version** (<https://crabville.hessfamily.info>): the same app, running inside the page with nothing to install. It does everything
+> in this manual except section 4's *Build print files*, sending to printers, and the Printers, Print profiles and Slicer settings. Instead,
+> use **Export layout (3MF)** (the pins come as a separate STL) or **Download model** on a selected piece, then slice the files in your own
+> slicer, or press **Open in PrusaSlicer**. Your pieces, layouts and settings live in that browser only: use **Settings, About, Download a
+> backup** now and then. The first visit downloads about 40 MB and takes up to a minute; large pieces take a few minutes to generate.
+
 ## 1. The planner
 
 ![The planner](manual/01-planner.jpg)
